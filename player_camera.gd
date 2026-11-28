@@ -23,7 +23,17 @@ var animated_sea = preload("res://textures/animated_sea.tres")
 var cloud_sky = preload("res://textures/sky.tres")
 var saved_sky
 var Realistic_Texture = preload("res://textures/Realistic Map Designer.meshlib")
-var Default = preload("res://textures/Map Designer.meshlib")
+var Red = preload("res://textures/Slime Red.tres")
+var Orange = preload("res://textures/Slime Orange.tres")
+var Yellow = preload("res://textures/Slime Yellow.tres")
+var Green = preload("res://textures/Slime Green.tres")
+var Light_Blue = preload("res://textures/Slime Light Blue.tres")
+var Blue = preload("res://textures/Slime Blue.tres")
+var Purple = preload("res://textures/Slime Purple.tres")
+var Magenta = preload("res://textures/Slime Magenta.tres")
+var Slime_Textures = []
+
+
 var walls
 var mouse_disabled: bool = false
 var master_volume
@@ -41,6 +51,9 @@ func _ready() -> void:
 	
 func update():
 	config.load(config_path)
+	
+	Slime_Textures = [Realistic_Texture,Red,Orange,Yellow,Green,Light_Blue,Blue,Purple,Magenta]
+	
 	var animated = config.get_value("GRAPHICS", "animated_sea", true)
 	if Sea:
 		if animated == true:
@@ -99,14 +112,10 @@ func update():
 	sensitivity = config.get_value("INPUTS", "sensitivity", 0.2)
 	
 	var wall_texture = config.get_value("GRAPHICS", "wall_texture", 0)
-	if wall_texture != null:
-		if wall_texture == 0:
-			for i in walls:
-				i.mesh_library = null
-				i.mesh_library = Realistic_Texture
-		elif wall_texture == 1:
-			for i in walls:
-				i.mesh_library = Default
+	if wall_texture != null and wall_texture >= 0 and wall_texture <= 8:
+		for i in walls:
+			i.mesh_library = null
+			i.mesh_library = Slime_Textures[wall_texture]
 	
 	var camera_fov = config.get_value("GRAPHICS", "fov", 75.0)
 	if camera_fov:

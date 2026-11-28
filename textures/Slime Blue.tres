@@ -1,0 +1,43 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://dlrwwpix1i85v"]
+
+[ext_resource type="Texture2D" uid="uid://bcv3cmg4jeaio" path="res://models/Slime Texture Blue_Slime Image Texture Blue.png" id="1_n8j58"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbjsa"]
+resource_name = "Material"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.6)
+albedo_texture = ExtResource("1_n8j58")
+roughness = 0.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6yqim"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "Slime Texture Blue_Cube"
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"attribute_data": PackedByteArray("VFX//wAAqqpUVaqqAAD//1RVVFUAAKmqAABVVVRVqaqpqqqqVVX//1VVqqqpqv7/qqqpqlVVVVWpqlRVVVWpqlRVAAAAAFVVAAAAAFRVVFWpqgAAVVVUVVVVAACqqlRV"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_bbjsa"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAAVNUAAP////9U1QAA//8AAFTV////////VNX//wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAAVNX//wAA//9U1f//AAAAAFTVAAAAAP//VNX//wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP//VNWqKlTVqipU1aoqVNWqKv9//3//f/9//3//f/9//39UVamqVFWpqlRVqapUVamqVVVUVVVVVFVVVVRVVFVUVaqqVVWqqlVVqqpUVaqqVVX/v/8//7//P/+//z//P/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6yqim")
