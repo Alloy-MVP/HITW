@@ -16,6 +16,15 @@ Lots of bug fixes, wall queue system that lets multiple walls go accross the pla
 ## Week 5:
 New map: wharf, it is a wooden platform that sits high above the water, that also has a break animation where the planks split making the player have to jump over gaps to cross the platform. Lots of GUI changes to make it more like MCC's, this includes warnings and the order of events. Also 2 of the 10 planned traps are finished; the ice trap which makes the floor very slippery and therefore harder to line the player up on, and a nausea trap that makes the camera distort and bend. Lastly there is now a FOV setting in the graphics tab.
 
+## Week 6:
+- UI tweaks (slider alignments and other visual improvements for options menu)
+- New settings: Overlay, blur, audio, and extra wall textures
+- Completely Revamped the player physics
+- Added a new trap: Pumpking (overlay)
+- Various bug fixes: Player hitbox, blur slider not working
+- New wall textures: Added 8 new wall textures that can be applied via GRAPHICS > Wall Texture
+- 18 more wall variants bringing the total up to 30
+
 Demo is available on itch however it is currently in development:
 https://alloymvp.itch.io/hitw
 
@@ -38,6 +47,8 @@ Screenshots ⬇⬇⬇
 <img width="1366" height="768" alt="Screenshot 2026-11-16 19 12 37" src="https://github.com/user-attachments/assets/9c556903-6a5e-4c66-8733-ca58fe1d5423" />
 <img width="1321" height="736" alt="Screenshot 2026-11-05 15 23 53" src="https://github.com/user-attachments/assets/13ec1a03-e60c-4116-a32b-14440da8430b" />
 <img width="1366" height="768" alt="Screenshot 2026-11-21 14 22 20" src="https://github.com/user-attachments/assets/4f2137fa-0978-4d2e-85e6-f1859f001c7b" />
+<img width="967" height="405" alt="Screenshot 2026-11-30 15 51 32" src="https://github.com/user-attachments/assets/3f8a4643-4796-4815-8b94-b4b2ab5c0700" />
+
 
 
 
