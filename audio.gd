@@ -2,6 +2,8 @@ extends AudioStreamPlayer
 
 @onready var wind = preload("res://textures/windv1.wav")
 @onready var splash = preload("res://textures/splash.mp3")
+@onready var Player_Camera = $".."
+
 
 var wind_sound: bool = false
 var splash_sound: bool = false
@@ -17,7 +19,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.volume_linear = float($"..".master_volume)/100
 	if Player and GUI:
 		if not wind_sound:
 			if Player.falling:
@@ -26,9 +27,14 @@ func _process(delta: float) -> void:
 				self.volume_linear = 0.0
 				play()
 				
+				var volume = 1.0
+				if Player_Camera:
+					volume = float(Player_Camera.master_volume)/50
+
+				
 				var wind_fade_in = create_tween()
 				wind_fade_in.set_ease(Tween.EASE_IN)
-				wind_fade_in.tween_property(self, "volume_linear", 1.0, 2.0)
+				wind_fade_in.tween_property(self, "volume_linear", volume, 2.0)
 		
 				
 		if wind_sound and GUI.dead and not dead:

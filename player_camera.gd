@@ -22,7 +22,7 @@ var animated_sea = preload("res://textures/animated_sea.tres")
 #var sea = preload("res://textures/test_sea_v1.tres")
 var cloud_sky = preload("res://textures/sky.tres")
 var saved_sky
-var Realistic_Texture = preload("res://textures/Realistic Map Designer.meshlib")
+var Realistic_Texture = preload("res://textures/Slime Realistic.tres")
 var Red = preload("res://textures/Slime Red.tres")
 var Orange = preload("res://textures/Slime Orange.tres")
 var Yellow = preload("res://textures/Slime Yellow.tres")
@@ -114,8 +114,10 @@ func update():
 	var wall_texture = config.get_value("GRAPHICS", "wall_texture", 0)
 	if wall_texture != null and wall_texture >= 0 and wall_texture <= 8:
 		for i in walls:
-			i.mesh_library = null
-			i.mesh_library = Slime_Textures[wall_texture]
+			i.mesh_library.set_item_mesh(8, Slime_Textures[wall_texture])
+			if int(wall_texture) != 0:
+				i.mesh_library.set_item_mesh_transform(8, Transform3D().scaled(Vector3(0.5, 0.5, 0.5)))
+			
 	
 	var camera_fov = config.get_value("GRAPHICS", "fov", 75.0)
 	if camera_fov:

@@ -1,6 +1,6 @@
 extends Node3D
 
-@onready var Wall_Variants = [$"Walls/Wall 1",$"Walls/Wall 2",$"Walls/Wall 3",$"Walls/Wall 4",$"Walls/Wall 5",$"Walls/Wall 6",$"Walls/Wall 7",$"Walls/Wall 8",$"Walls/Wall 9",$"Walls/Wall 10",$"Walls/Wall 11",$"Walls/Wall 12"]
+@onready var Wall_Variants = [$"Walls/Wall 1",$"Walls/Wall 2",$"Walls/Wall 3",$"Walls/Wall 4",$"Walls/Wall 5",$"Walls/Wall 6",$"Walls/Wall 7",$"Walls/Wall 8",$"Walls/Wall 9",$"Walls/Wall 10",$"Walls/Wall 11",$"Walls/Wall 12",$"Walls/Wall 13",$"Walls/Wall 14",$"Walls/Wall 15",$"Walls/Wall 16",$"Walls/Wall 17",$"Walls/Wall 18",$"Walls/Wall 19",$"Walls/Wall 20",$"Walls/Wall 21",$"Walls/Wall 22",$"Walls/Wall 23",$"Walls/Wall 24",$"Walls/Wall 25",$"Walls/Wall 26",$"Walls/Wall 27",$"Walls/Wall 28",$"Walls/Wall 29",$"Walls/Wall 30"]
 
 @onready var Score = $Player/Player_Camera/CanvasLayer/GUI/Score
 @onready var warning = $"Player/Player_Camera/CanvasLayer/Big Text/Warning"
@@ -357,7 +357,7 @@ func go_time():
 		var queued = 0
 		
 		for i in range(all_walls):
-			var index = randi_range(0, 11)
+			var index = randi_range(0, 29)
 			var real_wv = false
 			var queued_walls = 0
 			if i == real_wall:
