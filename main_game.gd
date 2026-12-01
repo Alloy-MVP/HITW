@@ -29,6 +29,8 @@ var nausea: bool = false
 var break_floor: bool = false
 var wall_animations = []
 var pumpking: bool = false
+var breakable_floor: bool = false
+var traps_enabled: bool = false
 
 signal snap_floor
 
@@ -61,17 +63,26 @@ func starting():
 	$"Player/Player_Camera/CanvasLayer/Bigger Text".visible = true
 	var countdown = 4
 	var start_time = 10
+	important_text_top.label_settings.font_color = Color("00ffff")
 	for i in range(10):
 		warning.text = "GAME STARTING IN: 00:0"+str(start_time)
 		start_time = start_time - 1
 		if i > 6:
 			countdown = countdown - 1
 			important_text_top.text = "Starting in"
+			if countdown == 3:
+				important_text_bottom.label_settings.font_color = Color("ff0000ff")
+			elif countdown == 2:
+				important_text_bottom.label_settings.font_color = Color("ffff00")
+			elif countdown == 1:
+				important_text_bottom.label_settings.font_color = Color("00c200ff")
 			important_text_bottom.text = ">"+str(countdown)+"<"
 		await get_tree().create_timer(1.0, false).timeout
 		
 	important_text_top.text = ""
+	important_text_top.label_settings.font_color = Color("ffffff")
 	important_text_bottom.text = ""
+	important_text_bottom.label_settings.font_color = Color("ffffff")
 	warning.text = ""
 	warning.visible = false
 	$"Player/Player_Camera/CanvasLayer/Bigger Text".visible = false
@@ -130,6 +141,7 @@ func Level6():
 	
 	wall_speed = 8
 	max_walls = 4
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -139,6 +151,7 @@ func Level7():
 	
 	wall_speed = 7
 	max_walls = 4
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -148,6 +161,7 @@ func Level8():
 	
 	wall_speed = 7
 	max_walls = 4
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -157,6 +171,7 @@ func Level9():
 	
 	wall_speed = 6
 	max_walls = 4
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -166,6 +181,8 @@ func Level10():
 	
 	wall_speed = 6
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -175,6 +192,8 @@ func Level11():
 	
 	wall_speed = 5
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -184,6 +203,8 @@ func Level12():
 	
 	wall_speed = 5
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -193,6 +214,8 @@ func Level13():
 	
 	wall_speed = 5
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -202,6 +225,8 @@ func Level14():
 	
 	wall_speed = 4
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -211,6 +236,8 @@ func Level15():
 	
 	wall_speed = 4
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -220,6 +247,8 @@ func Level16():
 	
 	wall_speed = 4
 	max_walls = 6
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -229,6 +258,8 @@ func Level17():
 	
 	wall_speed = 4
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -238,6 +269,8 @@ func Level18():
 	
 	wall_speed = 3
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -247,6 +280,8 @@ func Level19():
 	
 	wall_speed = 3
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -256,6 +291,8 @@ func Level20():
 	
 	wall_speed = 3
 	max_walls = 4
+	breakable_floor = true
+	traps_enabled = true
 	
 	await get_tree().create_timer(1.0, false).timeout
 	starting()
@@ -274,14 +311,16 @@ func Traps():
 	var trap = randi_range(1,3)
 	if trap == 1:
 		important_text_bottom.text = "ICEY⚠⚠⚠"
+		important_text_bottom.label_settings.font_color = Color("86d6d8")
 		important_text_bottom.modulate.a = 1.0
 		Bigger_Text.visible = true
-		await get_tree().create_timer(5.0, false).timeout
+		await get_tree().create_timer(3.0, false).timeout
 		ice = true
 		var fade_out = create_tween()
 		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
 	elif trap == 2:
 		important_text_bottom.text = "Nausea"
+		important_text_bottom.label_settings.font_color = Color("307700ff")
 		important_text_bottom.modulate.a = 1.0
 		Bigger_Text.visible = true
 		await get_tree().create_timer(3.0, false).timeout
@@ -290,6 +329,7 @@ func Traps():
 		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
 	elif trap == 3:
 		important_text_bottom.text = "Spooky!"
+		important_text_bottom.label_settings.font_color = Color("FFA500")
 		important_text_bottom.modulate.a = 1.0
 		Bigger_Text.visible = true
 		await get_tree().create_timer(3.0, false).timeout
@@ -314,6 +354,7 @@ func Traps():
 	ice = false
 	nausea = false
 	pumpking = false
+	important_text_bottom.label_settings.font_color = Color("FFFFFF")
 	
 	if not won:
 		Traps()
@@ -446,7 +487,7 @@ func _process(_delta: float) -> void:
 			traps_on = true
 			Traps()
 	
-		if time <= int(timer.wait_time)/2.0 and not break_floor:
+		if time <= int(timer.wait_time)/2.0 and not break_floor and breakable_floor:
 			break_floor = true
 			breaking_floor()
 
@@ -457,6 +498,7 @@ func _process(_delta: float) -> void:
 			timer_on = false
 			ice = false
 			nausea = false
+			pumpking = false
 			
 			for i in wall_animations:
 				i.kill()
