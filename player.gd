@@ -30,6 +30,10 @@ func _physics_process(delta: float) -> void:
 	sliding = Player_Camera.sliding
 	if Main_Game.rabbit:
 		jump_velocity = 12.0
+	elif Main_Game.low_gravity:
+		jump_velocity = 12
+	else:
+		jump_velocity = 6.67
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	var direction := (Player_Camera.global_basis * Vector3(input_dir.x, 0, input_dir.y) * Vector3(1.0, 0, 1.0)).normalized()
@@ -37,7 +41,10 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor() and not fly:
 		velocity += get_gravity() * delta
-		velocity.y *= 0.98 ** 0.333
+		if Main_Game.low_gravity:
+			velocity.y *= 0.98 ** 2
+		else:
+			velocity.y *= 0.98 ** 0.333
 		accelleration = 6
 		friction = 3
 		

@@ -117,7 +117,8 @@ func update():
 			i.mesh_library.set_item_mesh(8, Slime_Textures[wall_texture])
 			if int(wall_texture) != 0:
 				i.mesh_library.set_item_mesh_transform(8, Transform3D().scaled(Vector3(0.5, 0.5, 0.5)))
-			
+			else:
+				i.mesh_library.set_item_mesh_transform(8, Transform3D().scaled(Vector3(1.0, 1.0, 1.0)))
 	
 	var camera_fov = config.get_value("GRAPHICS", "fov", 75.0)
 	if camera_fov:
