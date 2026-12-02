@@ -28,6 +28,8 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	crouching = Player_Camera.crouching
 	sliding = Player_Camera.sliding
+	if Main_Game.rabbit:
+		jump_velocity = 12.0
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	var direction := (Player_Camera.global_basis * Vector3(input_dir.x, 0, input_dir.y) * Vector3(1.0, 0, 1.0)).normalized()
@@ -77,10 +79,23 @@ func _physics_process(delta: float) -> void:
 			speed = 1.4
 		elif crouching:
 			speed = 1.3
+			if Main_Game.super_speed:
+				speed = 2.5
+			elif Main_Game.leg_day:
+				speed = 1
+				
 		elif sprinting and input_dir.y < 0 and not (input_dir.x > 0 or input_dir.x < 0):
 			speed = 5.6
+			if Main_Game.super_speed:
+				speed = 9
+			elif Main_Game.leg_day:
+				speed = 3
 		else:
 			speed = 4.3
+			if Main_Game.super_speed:
+				speed = 7
+			elif Main_Game.leg_day:
+				speed = 3
 		
 		if not is_on_floor():
 			speed *= 0.5

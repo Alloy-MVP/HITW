@@ -31,6 +31,9 @@ var wall_animations = []
 var pumpking: bool = false
 var breakable_floor: bool = false
 var traps_enabled: bool = false
+var super_speed: bool = false
+var leg_day: bool = false
+var rabbit: bool = false
 
 signal snap_floor
 
@@ -308,7 +311,7 @@ func breaking_floor():
 	fade_out.tween_property(important_text_top, "modulate:a", 0.0, 1.0)
 
 func Traps():
-	var trap = randi_range(1,3)
+	var trap = randi_range(6,6)
 	if trap == 1:
 		important_text_bottom.text = "ICEY⚠⚠⚠"
 		important_text_bottom.label_settings.font_color = Color("86d6d8")
@@ -337,11 +340,32 @@ func Traps():
 		var fade_out = create_tween()
 		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
 	elif trap == 4:
-		pass
+		important_text_bottom.text = "Leg Day"
+		important_text_bottom.label_settings.font_color = Color("ff0000ff")
+		important_text_bottom.modulate.a = 1.0
+		Bigger_Text.visible = true
+		await get_tree().create_timer(3.0, false).timeout
+		leg_day = true
+		var fade_out = create_tween()
+		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)		
 	elif trap == 5:
-		pass
+		important_text_bottom.text = "Super Speed"
+		important_text_bottom.label_settings.font_color = Color("0000ffff")
+		important_text_bottom.modulate.a = 1.0
+		Bigger_Text.visible = true
+		await get_tree().create_timer(3.0, false).timeout
+		super_speed = true
+		var fade_out = create_tween()
+		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
 	elif trap == 6:
-		pass
+		important_text_bottom.text = "Rabbit"
+		important_text_bottom.label_settings.font_color = Color("555555ff")
+		important_text_bottom.modulate.a = 1.0
+		Bigger_Text.visible = true
+		await get_tree().create_timer(3.0, false).timeout
+		rabbit = true
+		var fade_out = create_tween()
+		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
 	elif trap == 7:
 		pass
 	elif trap == 8:
@@ -354,6 +378,9 @@ func Traps():
 	ice = false
 	nausea = false
 	pumpking = false
+	leg_day = false
+	super_speed = false
+	rabbit = false
 	important_text_bottom.label_settings.font_color = Color("FFFFFF")
 	
 	if not won:
