@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://c00wam2puyawe" path="res://textures/windv1.wav" id="7_mf81u"]
 [ext_resource type="FontFile" uid="uid://0qlki1ifmqab" path="res://textures/MCCI Font.ttf" id="7_qpaub"]
 [ext_resource type="Material" uid="uid://c4hv2iicwths2" path="res://textures/animated_sea.tres" id="8_l5ukw"]
+[ext_resource type="Shader" uid="uid://c4ujiyklg2rho" path="res://inverted_colors.gdshader" id="10_an1vu"]
 [ext_resource type="PackedScene" uid="uid://dbs6iafnjed1e" path="res://wharf.tscn" id="11_02kkc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ihbon"]
@@ -41,6 +42,12 @@ bg_color = Color(0, 0, 0, 0.13725491)
 shader = ExtResource("6_jgkyn")
 shader_parameter/blur_strength = 0.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_qpaub"]
+font = ExtResource("7_qpaub")
+
+[sub_resource type="LabelSettings" id="LabelSettings_an1vu"]
+font = ExtResource("7_qpaub")
+
 [sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
 font = ExtResource("7_qpaub")
 font_size = 20
@@ -58,6 +65,9 @@ font_size = 30
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_krmtw"]
 shader = ExtResource("6_aomqu")
 shader_parameter/amplification = 0.00999999977648
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_borgi"]
+shader = ExtResource("10_an1vu")
 
 [sub_resource type="Environment" id="Environment_f52ns"]
 background_mode = 2
@@ -172,6 +182,7 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_qpaub")
 metadata/_edit_use_anchors_ = true
 
 [node name="Score" type="Label" parent="Player/Player_Camera/CanvasLayer/GUI" unique_id=2088744358]
@@ -183,6 +194,7 @@ offset_left = 1064.0
 offset_right = 1072.0
 grow_horizontal = 2
 grow_vertical = 2
+label_settings = SubResource("LabelSettings_an1vu")
 
 [node name="Big Text" type="Control" parent="Player/Player_Camera/CanvasLayer" unique_id=1834262314]
 process_mode = 1
@@ -272,6 +284,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("7_krmtw")
+
+[node name="Inverted" type="ColorRect" parent="Player/Player_Camera/CanvasLayer/Overlays" unique_id=1446268600]
+z_index = -3
+material = SubResource("ShaderMaterial_borgi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="AudioStreamPlayer" parent="Player/Player_Camera" unique_id=1168868949 instance=ExtResource("6_4srsv")]
 stream = ExtResource("7_mf81u")
