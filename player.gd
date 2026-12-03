@@ -6,6 +6,8 @@ extends CharacterBody3D
 @onready var Nausea = $Player_Camera/CanvasLayer/Overlays/Nausea
 @onready var Pumpking = $Player_Camera/CanvasLayer/Overlays/Pumpking
 @onready var Inverted = $Player_Camera/CanvasLayer/Overlays/Inverted
+@onready var Blindness = $Player_Camera/CanvasLayer/Overlays/Blindness
+
 
 var speed = 3
 var accelleration: float
@@ -23,6 +25,7 @@ func _ready() -> void:
 	Nausea.visible = false
 	Pumpking.visible = false
 	Inverted.visible = false
+	Blindness.visible = false
 
 
 func _input(event: InputEvent) -> void:
@@ -85,6 +88,13 @@ func _physics_process(delta: float) -> void:
 	elif shrink and not Main_Game.tiny:
 		$CollisionShape3D.shape.size = Vector3(0.8, 1.8, 0.8)
 		shrink = false
+	
+	if Main_Game.blindness:
+		Blindness.visible = true
+	else:
+		Blindness.visible = false
+	
+	
 	
 	if Input.is_action_just_pressed("sprint"):
 		sprinting = not sprinting
