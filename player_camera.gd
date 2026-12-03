@@ -141,7 +141,7 @@ func update():
 func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("crouch") and not crouching:
 		Collision_Shape.position.y -= 0.2
-		Collision_Shape.shape.size = Vector3(0.5, 1.4, 0.5)
+		Collision_Shape.shape.size = Vector3(0.8, 1.4, 0.8)
 		if crouch_tween:
 			crouch_tween.kill()
 		
@@ -152,7 +152,7 @@ func _input(event: InputEvent) -> void:
 	
 	elif Input.is_action_just_released("crouch") and crouching:
 		Collision_Shape.position.y += 0.2
-		Collision_Shape.shape.size = Vector3(0.5, 1.8, 0.5)
+		Collision_Shape.shape.size = Vector3(0.8, 1.8, 0.8)
 		if crouch_tween:
 			crouch_tween.kill()
 		

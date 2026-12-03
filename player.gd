@@ -16,6 +16,7 @@ var sliding: bool = false
 var fly: bool = false
 var falling: bool = false
 var random_roll_direction
+var shrink: bool = false
 
 func _ready() -> void:
 	Player_Camera.mouse_disabled = false
@@ -77,8 +78,13 @@ func _physics_process(delta: float) -> void:
 		Inverted.visible = true
 	else:
 		Inverted.visible = false
-		
-		
+	
+	if not shrink and Main_Game.tiny:
+		$CollisionShape3D.shape.size = Vector3(0.1, 1.8, 0.1)
+		shrink = true
+	elif shrink and not Main_Game.tiny:
+		$CollisionShape3D.shape.size = Vector3(0.8, 1.8, 0.8)
+		shrink = false
 	
 	if Input.is_action_just_pressed("sprint"):
 		sprinting = not sprinting

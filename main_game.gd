@@ -36,6 +36,7 @@ var leg_day: bool = false
 var rabbit: bool = false
 var low_gravity: bool = false
 var inverted_colors: bool = false
+var tiny: bool = false
 
 signal snap_floor
 
@@ -313,7 +314,7 @@ func breaking_floor():
 	fade_out.tween_property(important_text_top, "modulate:a", 0.0, 1.0)
 
 func Traps():
-	var trap = randi_range(8,8)
+	var trap = randi_range(9,9)
 	if trap == 1:
 		important_text_bottom.text = "ICEY⚠⚠⚠"
 		important_text_bottom.label_settings.font_color = Color("86d6d8")
@@ -379,13 +380,23 @@ func Traps():
 		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
 	elif trap == 8:
 		important_text_bottom.text = "Inverted Colors"
-		important_text_bottom.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
+		important_text_bottom.label_settings.font_color = Color("ffffffff")
 		important_text_bottom.modulate.a = 1.0
 		Bigger_Text.visible = true
 		await get_tree().create_timer(3.0, false).timeout
 		inverted_colors = true
 		var fade_out = create_tween()
 		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
+	elif trap == 9:
+		important_text_bottom.text = "Tiny"
+		important_text_bottom.label_settings.font_color = Color("0000b9ff")
+		important_text_bottom.modulate.a = 1.0
+		Bigger_Text.visible = true
+		await get_tree().create_timer(3.0, false).timeout
+		tiny = true
+		var fade_out = create_tween()
+		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
+		
 		
 	await get_tree().create_timer(10.0, false).timeout
 	ice = false
