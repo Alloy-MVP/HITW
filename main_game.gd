@@ -315,7 +315,7 @@ func breaking_floor():
 	fade_out.tween_property(important_text_top, "modulate:a", 0.0, 1.0)
 
 func Traps():
-	var trap = randi_range(10,10)
+	var trap = randi_range(1,10)
 	if trap == 1:
 		important_text_bottom.text = "ICEY⚠⚠⚠"
 		important_text_bottom.label_settings.font_color = Color("86d6d8")
@@ -559,6 +559,7 @@ func _process(_delta: float) -> void:
 	if not player_perspective.dead and Player_Camera.global_position.y > -12 and time == 0 and not won:
 		won = true
 		if won:
+			$Player.fly = true
 			timer_on = false
 			ice = false
 			nausea = false

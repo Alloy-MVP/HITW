@@ -30,7 +30,11 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("fly"):
-		fly = not fly
+		if not fly:
+			fly = true
+		else:
+			fly = false
+		
 
 func _physics_process(delta: float) -> void:
 	crouching = Player_Camera.crouching
@@ -56,9 +60,10 @@ func _physics_process(delta: float) -> void:
 		friction = 3
 		
 	elif fly:
-		speed = 20
-		friction = 20
-		accelleration = 20
+		speed = 10
+		friction = 3
+		accelleration = 10
+		velocity.y = 0
 	else:
 		accelleration = 20
 		friction = 20
@@ -99,8 +104,17 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("sprint"):
 		sprinting = not sprinting
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor() and not fly:
+			velocity.y = jump_velocity
+	
+	if Input.is_action_pressed("jump"):
+		if fly:
+			velocity.y += 3
+	
+	if Input.is_action_pressed("crouch"):
+		if fly:
+			velocity.y -= 3
 	
 	if Input.is_action_just_pressed("slide"):
 		sliding = true
@@ -155,7 +169,7 @@ func _physics_process(delta: float) -> void:
 				self.velocity = wall_direction * 7
 				self.velocity.y = 3
 	
-	if self.global_position.y < 0 and not falling:
+	if self.global_position.y < 0 and not falling and not Main_Game.won:
 		falling = true
 		print("♬Free Fallin♬")
 		random_roll_direction = Vector3(randf_range(-10.0, 10.0),randf_range(-10.0, 10.0),randf_range(-10.0, 10.0))
