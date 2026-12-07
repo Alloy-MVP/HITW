@@ -38,13 +38,17 @@ var low_gravity: bool = false
 var inverted_colors: bool = false
 var tiny: bool = false
 var blindness: bool = false
+var windy: bool = false
+
 
 signal snap_floor
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	snap_floor.connect($wharf.Snap_Floor)
-
+	
+	Player_Camera.total_runs += 1
+	
 	config.load(config_path)
 	ice_trap = config.get_value("LEVEL OPTIONS", "traps", false)
 
@@ -315,7 +319,7 @@ func breaking_floor():
 	fade_out.tween_property(important_text_top, "modulate:a", 0.0, 1.0)
 
 func Traps():
-	var trap = randi_range(1,10)
+	var trap = randi_range(1,11)
 	if trap == 1:
 		important_text_bottom.text = "ICEY⚠⚠⚠"
 		important_text_bottom.label_settings.font_color = Color("86d6d8")
@@ -406,6 +410,18 @@ func Traps():
 		blindness = true
 		var fade_out = create_tween()
 		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
+	elif trap == 11:
+		important_text_bottom.text = "Windy"
+		important_text_bottom.label_settings.font_color = Color("ffffffff")
+		important_text_bottom.modulate.a = 1.0
+		Bigger_Text.visible = true
+		await get_tree().create_timer(3.0, false).timeout
+		windy = true
+		var fade_out = create_tween()
+		fade_out.tween_property(important_text_bottom, "modulate:a", 0.0, 1.0)
+		
+	
+	
 		
 	await get_tree().create_timer(10.0, false).timeout
 	ice = false
@@ -418,7 +434,10 @@ func Traps():
 	inverted_colors = false
 	tiny = false
 	blindness = false
+	windy = false
 	important_text_bottom.label_settings.font_color = Color("FFFFFF")
+	
+	Player_Camera.traps_survived += 1
 	
 	if not won:
 		Traps()
@@ -477,6 +496,7 @@ func go_time():
 			var direction = directions[i]
 			Walls(Wall_Variants[index], real_wv, direction, queued_walls)
 		score += 1
+		Player_Camera.best_score += 1
 
 func Walls(variant: GridMap, real: bool, direction, queued_walls):
 	var duplicate_wall = variant.duplicate()
@@ -529,6 +549,7 @@ func Walls(variant: GridMap, real: bool, direction, queued_walls):
 			wall_animation.tween_interval(wall_speed*queued_walls)
 			wall_animation.tween_property(duplicate_wall, "position", Vector3(-15.5, 0.5, 0), wall_speed)
 	await wall_animation.finished
+	Player_Camera.total_walls += 1
 	duplicate_wall.queue_free()
 	
 	moving_walls -= 1

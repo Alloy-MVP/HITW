@@ -14,6 +14,7 @@ var config = ConfigFile.new()
 var config_path = "user://Config.cfg"
 var sensitivity: float = 0.2
 var options
+var completed: bool = false
 var crouching: bool = false
 var sliding: bool = false
 var crouch_tween: Tween
@@ -33,10 +34,15 @@ var Purple = preload("res://textures/Slime Purple.tres")
 var Magenta = preload("res://textures/Slime Magenta.tres")
 var Slime_Textures = []
 
-
+var initial_best_score = 0
 var walls
 var mouse_disabled: bool = false
 var master_volume
+var total_walls = 0
+var total_runs = 0
+var best_score = 0
+var traps_survived = 0
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -138,6 +144,13 @@ func update():
 	
 	master_volume = config.get_value("AUDIO", "master_volume", 100.0)
 	
+	total_walls = config.get_value("STATS", "total_walls", 0)
+	total_runs = config.get_value("STATS", "total_runs", 0)
+	initial_best_score = config.get_value("STATS", "best_score", 0)
+	traps_survived = config.get_value("STATS", "traps_survived", 0)
+	
+	
+	
 func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("crouch") and not crouching:
 		Collision_Shape.position.y -= 0.2
@@ -194,4 +207,14 @@ func _unhandled_input(event: InputEvent) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	fps.text = "FPS: " + str(Engine.get_frames_per_second())
+	
+	if ($"../..".won or Player.falling) and not completed:
+		completed = true
+		config.load(config_path)
+		config.set_value("STATS", "total_walls", total_walls)
+		config.set_value("STATS", "total_runs", total_runs)
+		if best_score > initial_best_score:
+			config.set_value("STATS", "best_score", best_score)
+		config.set_value("STATS", "traps_survived", traps_survived)
+		config.save(config_path)
 	

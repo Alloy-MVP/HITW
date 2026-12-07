@@ -19,6 +19,8 @@ var fly: bool = false
 var falling: bool = false
 var random_roll_direction
 var shrink: bool = false
+var wind_direction_number
+var wind_direction
 
 func _ready() -> void:
 	Player_Camera.mouse_disabled = false
@@ -26,6 +28,16 @@ func _ready() -> void:
 	Pumpking.visible = false
 	Inverted.visible = false
 	Blindness.visible = false
+	wind_direction_number = randi_range(1, 4)
+	if wind_direction_number == 1:
+		wind_direction = Vector3.FORWARD
+	elif wind_direction_number == 2:
+		wind_direction = Vector3.LEFT
+	elif wind_direction_number == 3:
+		wind_direction = Vector3.BACK
+	elif wind_direction_number == 4:
+		wind_direction = Vector3.RIGHT
+		
 
 
 func _input(event: InputEvent) -> void:
@@ -98,13 +110,13 @@ func _physics_process(delta: float) -> void:
 		Blindness.visible = true
 	else:
 		Blindness.visible = false
-	
+
 	
 	
 	if Input.is_action_just_pressed("sprint"):
 		sprinting = not sprinting
 
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_pressed("jump"):
 		if is_on_floor() and not fly:
 			velocity.y = jump_velocity
 	
@@ -156,6 +168,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, delta * friction)
 		velocity.z = move_toward(velocity.z, 0, delta * friction)
+
+	if Main_Game.windy:
+		velocity += wind_direction * delta * 5.0
 
 	move_and_slide()
 

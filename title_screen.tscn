@@ -22,7 +22,6 @@ bg_color = Color(0, 0, 0, 0.13725491)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vmu4"]
-content_margin_left = 4.0
 bg_color = Color(0, 0, 0, 0.13725491)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqemp"]
@@ -350,8 +349,10 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_013yr")
 text = "Options"
 alignment = 0
 
-[node name="Credits" type="MenuButton" parent="title screen elements/VBoxContainer" unique_id=836649520]
+[node name="Stats" type="MenuButton" parent="title screen elements/VBoxContainer" unique_id=213145801]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
 theme_override_colors/font_hover_color = Color(1, 1, 0.8784314, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.8784314, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -359,11 +360,13 @@ theme_override_fonts/font = ExtResource("2_ig5kc")
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_tpml5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8vmu4")
-text = "Credits"
-alignment = 0
-item_count = 1
-popup/item_0/text = "Everything was made by me (Alloy)"
+text = "Stats"
+item_count = 5
 popup/item_0/id = 0
+popup/item_1/id = 1
+popup/item_2/id = 2
+popup/item_3/id = 3
+popup/item_4/id = 4
 
 [node name="Quit" type="Button" parent="title screen elements/VBoxContainer" unique_id=365069377]
 layout_mode = 2
@@ -691,6 +694,7 @@ color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="title screen elements/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="title screen elements/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="about_to_popup" from="title screen elements/VBoxContainer/Stats" to="." method="_on_stats_about_to_popup"]
 [connection signal="pressed" from="title screen elements/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="tab_clicked" from="Play Menu/TabContainer" to="." method="_on_tab_container_tab_clicked"]
 [connection signal="toggled" from="Play Menu/TabContainer/Levels/HBoxContainer/Level 1" to="." method="_on_level_toggled"]

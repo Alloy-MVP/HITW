@@ -6,6 +6,7 @@ extends Control
 @onready var traps_checkbutton = $"Play Menu/TabContainer/Infinite/Traps/CheckButton"
 @onready var start_label = $"Play Menu/Control/Label"
 @onready var play_menu_tabcontainer = $"Play Menu/TabContainer"
+@onready var stats = $"title screen elements/VBoxContainer/Stats"
 
 var options_scene = preload("res://options_menu.tscn")
 var new_options_scene
@@ -122,7 +123,13 @@ func _on_traps_toggled(toggled_on: bool) -> void:
 	config.set_value("LEVEL OPTIONS", "traps", toggled_on)
 	config.save(config_path)
 
-
+func _on_stats_about_to_popup() -> void:
+	var stats_menu = stats.get_popup()
+	stats_menu.set_item_text(0, "7,7,7,4")
+	stats_menu.set_item_text(1, "One")
+	stats_menu.set_item_text(2, "Two")
+	stats_menu.set_item_text(3, "Three")
+	stats_menu.set_item_text(4, "Four")
 
 
 
