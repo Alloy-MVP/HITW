@@ -835,7 +835,6 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Sea" type="Area3D" parent="." unique_id=1502195633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
-visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Sea" unique_id=1857272165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -29, 0)
