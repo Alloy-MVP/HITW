@@ -14,4 +14,4 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var depth = -25.0 - global_position.y
 	if depth > 0.0:
-		apply_central_force(Vector3.UP * (9.81 * depth))
+		apply_central_force(Vector3.UP * (9.81 * depth / 2))

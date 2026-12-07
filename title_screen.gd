@@ -125,10 +125,11 @@ func _on_traps_toggled(toggled_on: bool) -> void:
 
 func _on_stats_about_to_popup() -> void:
 	var stats_menu = stats.get_popup()
-	stats_menu.set_item_text(0, "7,7,7,4")
-	stats_menu.set_item_text(1, "One")
-	stats_menu.set_item_text(2, "Two")
-	stats_menu.set_item_text(3, "Three")
+	config.load(config_path)
+	stats_menu.set_item_text(0, "Total Walls Beaten: " + str(config.get_value("STATS", "total_walls", 0)))
+	stats_menu.set_item_text(1, "Total Runs Attempted: " + str(config.get_value("STATS", "total_runs", 0)))
+	stats_menu.set_item_text(2, "Best Score: " + str(config.get_value("STATS", "best_score", 0)))
+	stats_menu.set_item_text(3, "Total Traps Survived: " + str(config.get_value("STATS", "traps_survived", 0)))
 	stats_menu.set_item_text(4, "Four")
 
 
