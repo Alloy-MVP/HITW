@@ -25,7 +25,15 @@ New map: wharf, it is a wooden platform that sits high above the water, that als
 - New wall textures: Added 8 new wall textures that can be applied via GRAPHICS > Wall Texture
 - 18 more wall variants bringing the total up to 30
 
-Demo is available on itch however it is currently in development:
+## Week 7:
+- New font and level rebalances
+- Added 7 new traps (10 total)
+- Added some cosmetic containers that float on the edge of the map (not fun to get the floating mechanic working)
+- Replaced credits button with statistics
+<img width="285" height="297" alt="Screenshot 2026-12-07 14 17 25" src="https://github.com/user-attachments/assets/435ff54a-0b97-410c-acb9-60270e758fc3" />
+
+
+Demo is available on itch however it is currently ~~in development~~ FINISHED!!!:
 https://alloymvp.itch.io/hitw
 
 ## CONTROLS (default keybinds):
@@ -37,20 +45,14 @@ https://alloymvp.itch.io/hitw
 - Crouch: SHIFT
 - Slide: M
 - Sprint(toggle): CRTL (not supported in the web build, so its toggled on by default)
-- Fly: . (this is purely for testing and will not be in the final release, this is also here because I haven't tested how difficult the later levels are so some might be impossible)
+- Fly: . (legacy debug feature, not in the final version)
 
-This game is being made in the Godot Game Engine
+This game was made in the Godot Game Engine
 
 Screenshots ⬇⬇⬇
-<img width="1366" height="768" alt="Screenshot 2026-11-16 19 12 17" src="https://github.com/user-attachments/assets/ee567347-bd75-488a-8c31-60a9ddf80d93" />
-<img width="1366" height="768" alt="Screenshot 2026-11-16 19 12 28" src="https://github.com/user-attachments/assets/9b73a004-09a2-4b73-80b8-323ceeb7516f" />
-<img width="1366" height="768" alt="Screenshot 2026-11-16 19 12 37" src="https://github.com/user-attachments/assets/9c556903-6a5e-4c66-8733-ca58fe1d5423" />
-<img width="1321" height="736" alt="Screenshot 2026-11-05 15 23 53" src="https://github.com/user-attachments/assets/13ec1a03-e60c-4116-a32b-14440da8430b" />
+<img width="1366" height="768" alt="Screenshot 2026-12-07 15 31 11" src="https://github.com/user-attachments/assets/10e1b193-34e9-4a76-b4d5-eaaf05607158" />
+<img width="1366" height="768" alt="Screenshot 2026-12-03 14 08 28" src="https://github.com/user-attachments/assets/57c32ed0-aea7-4cdf-ad87-a4e2981c21f1" />
 <img width="1366" height="768" alt="Screenshot 2026-11-21 14 22 20" src="https://github.com/user-attachments/assets/4f2137fa-0978-4d2e-85e6-f1859f001c7b" />
-<img width="967" height="405" alt="Screenshot 2026-11-30 15 51 32" src="https://github.com/user-attachments/assets/3f8a4643-4796-4815-8b94-b4b2ab5c0700" />
-
-
-
 
 Credits:
 - Wind audio: https://freesound.org/people/Huggy13ear/sounds/138970/
