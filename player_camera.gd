@@ -42,8 +42,10 @@ var total_walls = 0
 var total_runs = 0
 var best_score = 0
 var traps_survived = 0
-
-
+var platforms_broken = 0
+var times_jumped = 0
+var distance_travelled = 0
+var initial_distance_travelled = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -148,6 +150,9 @@ func update():
 	total_runs = config.get_value("STATS", "total_runs", 0)
 	initial_best_score = config.get_value("STATS", "best_score", 0)
 	traps_survived = config.get_value("STATS", "traps_survived", 0)
+	platforms_broken = config.get_value("STATS", "platforms_broken", 0)
+	times_jumped = config.get_value("STATS", "times_jumped", 0)
+	initial_distance_travelled = config.get_value("STATS", "distance_travelled", 0)
 	
 	
 	
@@ -216,5 +221,8 @@ func _process(delta: float) -> void:
 		if best_score > initial_best_score:
 			config.set_value("STATS", "best_score", best_score)
 		config.set_value("STATS", "traps_survived", traps_survived)
+		config.set_value("STATS", "platforms_broken", platforms_broken)
+		config.set_value("STATS", "times_jumped", times_jumped)
+		config.set_value("STATS", "distance_travelled", float(distance_travelled) + float(initial_distance_travelled))
 		config.save(config_path)
 	

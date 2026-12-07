@@ -835,6 +835,7 @@ light_volumetric_fog_energy = 0.0
 
 [node name="Sea" type="Area3D" parent="." unique_id=1502195633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Sea" unique_id=1857272165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -29, 0)
@@ -865,6 +866,18 @@ script = ExtResource("18_ih6an")
 shape = SubResource("BoxShape3D_ih6an")
 
 [node name="Blue" type="MeshInstance3D" parent="Containers/RigidBody3D2" unique_id=294024804]
+transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
+mesh = SubResource("ArrayMesh_umrn2")
+
+[node name="RigidBody3D11" type="RigidBody3D" parent="Containers" unique_id=1113346341]
+transform = Transform3D(0.98480767, 0, -0.17364816, 0, 1, 0, 0.17364816, 0, 0.98480767, -81.2899, -24.99, -23.25805)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D11" unique_id=1478657522]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Blue" type="MeshInstance3D" parent="Containers/RigidBody3D11" unique_id=1895293276]
 transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
 mesh = SubResource("ArrayMesh_umrn2")
 
@@ -915,6 +928,100 @@ shape = SubResource("BoxShape3D_ih6an")
 [node name="Red" type="MeshInstance3D" parent="Containers/RigidBody3D6" unique_id=522651707]
 transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
 mesh = SubResource("ArrayMesh_vn0ol")
+
+[node name="RigidBody3D7" type="RigidBody3D" parent="Containers" unique_id=1965939465]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -70, -24.99, -10)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D7" unique_id=1134515293]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Orange" type="MeshInstance3D" parent="Containers/RigidBody3D7" unique_id=1951756392]
+transform = Transform3D(0.5, 0, -0.86602557, 0, 1, 0, 0.86602557, 0, 0.5, 0, 0, 0)
+mesh = SubResource("ArrayMesh_euc45")
+
+[node name="RigidBody3D8" type="RigidBody3D" parent="Containers" unique_id=2130500876]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -40, -24.99, -70)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="Aqua" type="MeshInstance3D" parent="Containers/RigidBody3D8" unique_id=1023679577]
+mesh = SubResource("ArrayMesh_borgi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D8" unique_id=261576193]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="RigidBody3D15" type="RigidBody3D" parent="Containers" unique_id=247765643]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -105.490486, -24.99, -66.54356)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="Aqua" type="MeshInstance3D" parent="Containers/RigidBody3D15" unique_id=1524200960]
+mesh = SubResource("ArrayMesh_borgi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D15" unique_id=1814897791]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="RigidBody3D9" type="RigidBody3D" parent="Containers" unique_id=2123986254]
+transform = Transform3D(0.98480767, 0, -0.17364816, 0, 1, 0, 0.17364816, 0, 0.98480767, -90, -24.99, -80)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D9" unique_id=2036056798]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Blue" type="MeshInstance3D" parent="Containers/RigidBody3D9" unique_id=1039611501]
+transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
+mesh = SubResource("ArrayMesh_umrn2")
+
+[node name="RigidBody3D10" type="RigidBody3D" parent="Containers" unique_id=860566046]
+transform = Transform3D(-0.17364818, 0, -0.98480767, 0, 1, 0, 0.98480767, 0, -0.17364818, -70, -24.99, -100)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D10" unique_id=1093642667]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Green" type="MeshInstance3D" parent="Containers/RigidBody3D10" unique_id=1529440687]
+transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
+mesh = SubResource("ArrayMesh_2i4tw")
+
+[node name="RigidBody3D12" type="RigidBody3D" parent="Containers" unique_id=301450060]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -100, -24.99, -40)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D12" unique_id=1890378399]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Red" type="MeshInstance3D" parent="Containers/RigidBody3D12" unique_id=428171441]
+transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
+mesh = SubResource("ArrayMesh_vn0ol")
+
+[node name="RigidBody3D13" type="RigidBody3D" parent="Containers" unique_id=193424985]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -80, -24.99, -50)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D13" unique_id=839525083]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Red" type="MeshInstance3D" parent="Containers/RigidBody3D13" unique_id=1243327572]
+transform = Transform3D(0.93969274, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.93969274, 0, 0, 0)
+mesh = SubResource("ArrayMesh_vn0ol")
+
+[node name="RigidBody3D14" type="RigidBody3D" parent="Containers" unique_id=912126576]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -70, -24.99, -80)
+physics_material_override = SubResource("PhysicsMaterial_ih6an")
+script = ExtResource("18_ih6an")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Containers/RigidBody3D14" unique_id=126598347]
+shape = SubResource("BoxShape3D_ih6an")
+
+[node name="Orange" type="MeshInstance3D" parent="Containers/RigidBody3D14" unique_id=1950610296]
+transform = Transform3D(0.5, 0, -0.86602557, 0, 1, 0, 0.86602557, 0, 0.5, 0, 0, 0)
+mesh = SubResource("ArrayMesh_euc45")
 
 [connection signal="pressed" from="Player/Player_Camera/CanvasLayer/Pause Menu/VBoxContainer/Resume" to="Player/Player_Camera/CanvasLayer" method="_on_resume_pressed"]
 [connection signal="pressed" from="Player/Player_Camera/CanvasLayer/Pause Menu/VBoxContainer/Options" to="Player/Player_Camera/CanvasLayer" method="_on_options_pressed"]

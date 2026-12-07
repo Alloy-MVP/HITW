@@ -11,7 +11,7 @@ extends CharacterBody3D
 
 var speed = 3
 var accelleration: float
-var jump_velocity = 6.67
+var jump_velocity = 7.0
 var sprinting: bool = true
 var friction = 20
 var sliding: bool = false
@@ -37,16 +37,6 @@ func _ready() -> void:
 		wind_direction = Vector3.BACK
 	elif wind_direction_number == 4:
 		wind_direction = Vector3.RIGHT
-		
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("fly"):
-		if not fly:
-			fly = true
-		else:
-			fly = false
-		
 
 func _physics_process(delta: float) -> void:
 	crouching = Player_Camera.crouching
@@ -111,6 +101,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		Blindness.visible = false
 
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		$Player_Camera.times_jumped += 1
 	
 	
 	if Input.is_action_just_pressed("sprint"):
@@ -173,7 +165,9 @@ func _physics_process(delta: float) -> void:
 		velocity += wind_direction * delta * 5.0
 
 	move_and_slide()
-
+	var distance = get_position_delta()
+	distance.y = 0
+	$Player_Camera.distance_travelled += float(distance.length())
 
 	for i in get_slide_collision_count():
 		var bounce = get_slide_collision(i)

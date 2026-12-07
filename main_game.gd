@@ -315,6 +315,7 @@ func breaking_floor():
 	important_text_top.modulate.a = 1.0
 	await get_tree().create_timer(3.0, false).timeout
 	emit_signal("snap_floor")
+	Player_Camera.platforms_broken += 1
 	var fade_out = create_tween()
 	fade_out.tween_property(important_text_top, "modulate:a", 0.0, 1.0)
 

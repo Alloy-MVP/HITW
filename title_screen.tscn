@@ -34,6 +34,12 @@ bg_color = Color(0, 0, 0, 0.13725491)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhgbh"]
 bg_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lf08s"]
+bg_color = Color(1, 1, 1, 0.21176471)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1yhu"]
+bg_color = Color(1, 1, 1, 0.22745098)
+
 [sub_resource type="LabelSettings" id="LabelSettings_ig5kc"]
 font = ExtResource("2_ig5kc")
 
@@ -307,9 +313,12 @@ grow_vertical = 2
 script = ExtResource("1_v6p8y")
 
 [node name="title screen elements" type="Control" parent="." unique_id=692783302]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="title screen elements" unique_id=1544088487]
 layout_mode = 1
@@ -318,10 +327,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 27.0
-offset_top = 381.0
-offset_right = 177.0
-offset_bottom = 581.0
+offset_left = -471.0
+offset_top = 21.0
+offset_right = -321.0
+offset_bottom = 233.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -361,12 +370,14 @@ theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_tpml5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8vmu4")
 text = "Stats"
-item_count = 5
+item_count = 7
 popup/item_0/id = 0
 popup/item_1/id = 1
 popup/item_2/id = 2
 popup/item_3/id = 3
 popup/item_4/id = 4
+popup/item_5/id = 5
+popup/item_6/id = 6
 
 [node name="Quit" type="Button" parent="title screen elements/VBoxContainer" unique_id=365069377]
 layout_mode = 2
@@ -384,6 +395,17 @@ alignment = 0
 position = Vector2(590, 150)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_ak2if")
+
+[node name="Background" type="ColorRect" parent="title screen elements" unique_id=474940295]
+z_index = -3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Play Menu" type="CanvasLayer" parent="." unique_id=861252085]
 
@@ -408,6 +430,7 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ig5kc")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/hover = SubResource("StyleBoxFlat_lf08s")
 toggle_mode = true
 text = "Level 1"
 
@@ -416,6 +439,7 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ig5kc")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/hover = SubResource("StyleBoxFlat_n1yhu")
 toggle_mode = true
 text = "Level 2"
 

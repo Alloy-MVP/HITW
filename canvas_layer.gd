@@ -18,6 +18,8 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if $"../..".falling:
+			return
 		if new_options_scene:
 			options_back()
 		else:
